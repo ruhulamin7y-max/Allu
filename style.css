@@ -1,0 +1,98 @@
+:root {
+    --primary: #6366f1;
+    --secondary: #a855f7;
+    --glass: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --bg-dark: #0f172a;
+    --text-main: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+body {
+    background: var(--bg-dark);
+    color: var(--text-main);
+    padding-bottom: 80px; /* Space for nav */
+    overflow-x: hidden;
+}
+
+/* Animated Gradient Hero */
+.hero-banner {
+    margin: 20px;
+    padding: 30px;
+    border-radius: 24px;
+    background: linear-gradient(-45deg, #6366f1, #a855f7, #ec4899);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Glassmorphism Card */
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 15px;
+    margin: 15px;
+    transition: transform 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px) scale(1.02);
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 70px;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(20px);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid var(--glass-border);
+    z-index: 1000;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 10px;
+    color: #94a3b8;
+    cursor: pointer;
+}
+
+.nav-item.active { color: var(--primary); }
+
+.nav-item span.material-icons-round { font-size: 26px; margin-bottom: 4px; }
+
+/* Course Image placeholder */
+.course-img {
+    width: 100%;
+    height: 120px;
+    background: #1e293b;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.price-tag {
+    font-weight: 700;
+    color: #10b981;
+}
+
+.old-price {
+    text-decoration: line-through;
+    font-size: 0.8em;
+    color: #94a3b8;
+}
