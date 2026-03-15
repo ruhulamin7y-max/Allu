@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radiography Aspirants | Premium Mock Tests</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- SDKs -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.x.x/firebase-app.js"></script>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="app-header">
+        <div class="user-profile">
+            <div class="avatar" id="userInitials">RA</div>
+            <div class="welcome-text">
+                <span>Welcome back,</span>
+                <h4 id="userName">Aspirant</h4>
+            </div>
+        </div>
+        <div class="notification-icon">
+            <span class="material-icons-round">notifications</span>
+            <span class="badge">3</span>
+        </div>
+    </header>
+
+    <main id="app-content">
+        <!-- Home Section -->
+        <section id="home-view" class="view active">
+            <div class="hero-banner">
+                <h1>CRE AIIMS 2024</h1>
+                <p>Complete Test Series, Notes & Daily Analysis</p>
+                <button class="btn-glass">Explore Now</button>
+            </div>
+
+            <div class="section-title">
+                <h3>Popular Courses</h3>
+                <a href="#">See All</a>
+            </div>
+
+            <div class="course-grid" id="popularCourses">
+                <!-- Course Cards Injected by JS -->
+            </div>
+        </section>
+
+        <!-- Quiz Section (Hidden by default) -->
+        <section id="quiz-view" class="view">
+            <div class="quiz-header">
+                <span id="timer">10:00</span>
+                <button class="btn-exit" onclick="showView('home-view')">Exit</button>
+            </div>
+            <div id="question-container" class="glass-card">
+                <!-- Question content -->
+            </div>
+        </section>
+        
+        <!-- Leaderboard Section -->
+        <section id="tests-view" class="view">
+            <div class="section-title"><h3>Leaderboard</h3></div>
+            <div id="leaderboard-list" class="glass-card">
+                <!-- Loaded from Google Sheets -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <div class="nav-item active" onclick="showView('home-view')">
+            <span class="material-icons-round">home</span>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="showView('store-view')">
+            <span class="material-icons-round">shopping_bag</span>
+            <span>Store</span>
+        </div>
+        <div class="nav-item" onclick="showView('tests-view')">
+            <span class="material-icons-round">assignment</span>
+            <span>Tests</span>
+        </div>
+        <div class="nav-item">
+            <span class="material-icons-round">forum</span>
+            <span>Chats</span>
+        </div>
+        <div class="nav-item" onclick="showView('profile-view')">
+            <span class="material-icons-round">person</span>
+            <span>Profile</span>
+        </div>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
